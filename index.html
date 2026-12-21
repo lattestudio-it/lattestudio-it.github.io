@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Preordina il calendario 2027 – Latte Studio</title>
-<meta name="robots" content="index,follow"><meta name="claude:search" content="Pagina di preordine del Calendario Latte Studio 2027. Chi visita compila un modulo con nome, cognome, contatti e quantità e sceglie se ritirare in libreria o ricevere con spedizione. Stile Latte Studio: sfondo azzurro chiaro, arancione, titoli in font Blur.">
+<meta name="robots" content="index,follow"><meta name="claude:search" content="Pagina di preordine del Calendario Latte Studio 2027. Chi visita compila un modulo con nome, cognome, contatti e quantità e sceglie se ritirare o ricevere con spedizione. Stile Latte Studio: sfondo azzurro chiaro, arancione, titoli in font Blur.">
 <style>
 @font-face{font-family:"Blur";src:url("Blur_Medium.ttf")}
 :root{--bg:#d5eaf7;--bg2:#c3e2f6;--or:#e05117;--ink:#1f2f7a;--card:#fff;--line:#b9d6ea}
@@ -127,7 +127,7 @@ input:focus,textarea:focus{border-color:var(--or);background:#fff}
 
       <label>Come lo vuoi?</label>
       <div class="mode">
-        <div><input type="radio" name="mode" id="m-lib" value="libreria" checked><label for="m-lib">Ritiro in libreria<small>Ti diciamo dove e quando</small></label></div>
+        <div><input type="radio" name="mode" id="m-lib" value="libreria" checked><label for="m-lib">Ritiro<small>Ti diciamo dove e quando</small></label></div>
         <div><input type="radio" name="mode" id="m-sp" value="spedizione"><label for="m-sp">Spedizione<small>A casa tua, spese a tuo carico</small></label></div>
       </div>
 
@@ -193,7 +193,7 @@ $('f').addEventListener('submit',async ev=>{
     const E={nome:'1915526592',cognome:'2089085114',telefono:'186293542',email:'455860906',copie:'172707058',consegna:'944641900',indirizzo:'1271354876',cap:'922828619',citta:'2058974139',provincia:'1822749694',note:'1379301130'};
     const b=new URLSearchParams();
     b.set('entry.'+E.nome,data.nome);b.set('entry.'+E.cognome,data.cognome);b.set('entry.'+E.telefono,data.telefono);b.set('entry.'+E.email,data.email);
-    b.set('entry.'+E.copie,String(data.copie));b.set('entry.'+E.consegna,sp?'Spedizione':'Ritiro in libreria');
+    b.set('entry.'+E.copie,String(data.copie));b.set('entry.'+E.consegna,sp?'Spedizione':'Ritiro');
     if(sp){b.set('entry.'+E.indirizzo,data.indirizzo);b.set('entry.'+E.cap,data.cap);b.set('entry.'+E.citta,data.citta);b.set('entry.'+E.provincia,data.provincia)}
     b.set('entry.'+E.note,data.note);
     await fetch('https://docs.google.com/forms/d/e/1FAIpQLScgKyQndmvH4VtKffj3XHEqo9Yb6FV2CSWVAYwTgFGvEyxSiQ/formResponse',{method:'POST',mode:'no-cors',body:b});
@@ -203,7 +203,7 @@ $('f').addEventListener('submit',async ev=>{
   const sum=$('sum');sum.textContent='';
   const add=(a,b)=>{const d=document.createElement('div'),x=document.createElement('span'),y=document.createElement('span');x.textContent=a;y.textContent=b;d.append(x,y);sum.append(d)};
   add('Copie',String(data.copie));
-  add('Consegna',sp?'Spedizione':'Ritiro in libreria');
+  add('Consegna',sp?'Spedizione':'Ritiro');
   if(sp)add('Indirizzo',`${data.indirizzo}, ${data.cap} ${data.citta} (${data.provincia})`);
   add('Contatto',data.telefono);
   $('okname').textContent='Grazie '+data.nome+'.';
