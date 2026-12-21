@@ -128,10 +128,11 @@ input:focus,textarea:focus{border-color:var(--or);background:#fff}
       <label>Come lo vuoi?</label>
       <div class="mode">
         <div><input type="radio" name="mode" id="m-lib" value="libreria" checked><label for="m-lib">Ritiro in libreria<small>Ti diciamo dove e quando</small></label></div>
-        <div><input type="radio" name="mode" id="m-sp" value="spedizione"><label for="m-sp">Spedizione<small>A casa tua</small></label></div>
+        <div><input type="radio" name="mode" id="m-sp" value="spedizione"><label for="m-sp">Spedizione<small>A casa tua, spese a tuo carico</small></label></div>
       </div>
 
       <div id="ship">
+        <p class="note" style="text-align:left;margin:14px 0 0;opacity:.85">Le spese di spedizione sono a carico di chi acquista. Ti comunichiamo l'importo quando ti ricontattiamo.</p>
         <label for="via">Indirizzo</label><input id="via" type="text" autocomplete="street-address"><div class="msg">Inserisci l'indirizzo</div>
         <div class="row">
           <div><label for="cap">CAP</label><input id="cap" type="text" inputmode="numeric" autocomplete="postal-code"><div class="msg">CAP non valido</div></div>
